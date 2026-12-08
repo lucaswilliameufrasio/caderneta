@@ -1,0 +1,27 @@
+# Identidade do app. Edite aqui; `sinete verify` confere as superfícies.
+[app]
+name = "Caderneta"
+slug = "caderneta"
+version = "1.0.0"
+build = 1
+
+[ios]
+bundle_id = "com.example.caderneta"
+display_name = "Caderneta"
+
+[android]
+application_id = "com.example.caderneta"
+namespace = "com.example.caderneta"
+display_name = "Caderneta"
+
+[assets]
+background = "#F7F1E4"
+
+[i18n]
+default = "en"
+locales = [
+    "en",
+    "pt-BR",
+]
+
+[i18n.names]

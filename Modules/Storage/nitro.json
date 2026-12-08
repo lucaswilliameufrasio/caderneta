@@ -1,0 +1,22 @@
+{
+  "environment": "bare",
+  "cxxNamespace": [
+    "app",
+    "storage"
+  ],
+  "apple": {
+    "moduleName": "Storage"
+  },
+  "android": {
+    "namespace": [
+      "app",
+      "storage"
+    ],
+    "cxxLibName": "Storage"
+  },
+  "ignorePaths": [
+    "**/node_modules",
+    "**/.build",
+    "**/.swiftpm"
+  ]
+}
