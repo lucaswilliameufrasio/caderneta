@@ -67,8 +67,9 @@ sinete verify .                                  # identidade
 
 ## O que ainda não existe
 
-Exportar CSV pela tela, lembrete de DAS, backup/restauração, gráfico além de 7 dias e iOS assinado.
-O escopo e os critérios estão em [`docs/spec.md`](./docs/spec.md).
+Exportar CSV pela tela, reserva de DAS, backup/restauração, OTA e release de loja. A ordem, o porquê e
+o critério de aceitação de cada um estão no [`docs/roadmap.md`](./docs/roadmap.md); o escopo da v1
+está no [`docs/spec.md`](./docs/spec.md).
 
 ## Licença
 
