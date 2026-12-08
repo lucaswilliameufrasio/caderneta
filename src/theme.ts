@@ -1,22 +1,21 @@
 /**
- * Pocket Machines tokens — one design system shared by the three toys.
- * Every screen reads from here; no raw colors or radii in components.
+ * Identidade da Caderneta: um comprovante de trabalho.
+ *
+ * Papel neutro, tinta verde-garrafa e um carimbo âmbar. Nada de cartão preto
+ * com visor: o produto é uma conta, e a tela deve parecer um recibo honesto.
+ * Todos os componentes leem daqui; nenhuma cor crua no JSX.
  */
 export const color = {
-  canvas: 0xf7f1e4ff,
+  paper: 0xf2f0e9ff,
   surface: 0xffffffff,
-  line: 0xe4dac6ff,
-  ink: 0x17140fff,
-  inkSoft: 0x6b6152ff,
-  primary: 0xd92d20ff,
-  onPrimary: 0xffffffff,
-  accent: 0xe8871eff,
-  onAccent: 0x17140fff,
-  lcd: 0x17140fff,
-  onLcd: 0xf7f1e4ff,
-  lcdSoft: 0x8c8474ff,
-  dangerSoft: 0xfbe5e2ff,
-  cream: 0xf0e4c8ff,
+  ink: 0x11231cff,
+  inkSoft: 0x5b6a62ff,
+  line: 0xd7d3c6ff,
+  brand: 0x0b4f3fff,
+  onBrand: 0xf6f4ecff,
+  stamp: 0xe9e4d4ff,
+  accent: 0xb45309ff,
+  danger: 0xb42318ff,
 } as const
 
 export const space = {
@@ -29,16 +28,17 @@ export const space = {
 } as const
 
 export const radius = {
-  chip: 14,
-  card: 20,
-  device: 28,
+  none: 0,
+  xs: 4,
+  s: 8,
+  receipt: 10,
   pill: 999,
 } as const
 
 export const type = {
   micro: 10,
-  label: 11,
+  label: 12,
   body: 15,
-  title: 26,
-  display: 44,
+  value: 18,
+  total: 46,
 } as const

@@ -55,3 +55,6 @@ trabalho; o app precisa funcionar **offline**, em celular modesto e com uma mão
 - **Módulo nativo próprio** (`Modules/Storage`): o framework não traz persistência; um arquivo JSON
   síncrono é suficiente para alguns kilobytes e não puxa banco.
 - **Um arquivo por instalação**, chave `shifts`; migração de formato entra quando houver v2.
+- **Identidade própria**: “comprovante de trabalho” — papel neutro, verde-garrafa, carimbo âmbar,
+  recibo com borda rasgada. Não herda o design system dos toys, porque é outro produto e outro
+  público.

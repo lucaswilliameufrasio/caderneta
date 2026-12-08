@@ -4,9 +4,15 @@
 aplicativo lançar o dia e ver o líquido — não o bruto.
 
 <p>
-  <img src="./docs/lancamento.png" width="260" alt="Resumo do dia: R$ 115,00 líquidos, R$ 1,44/km, R$ 19,17/h, 80,0 km, e o lançamento de 00:08" />
-  <img src="./docs/preenchido.png" width="260" alt="Formulário preenchido com bruto 150, 80 km, 6 h, 30 de combustível e 5 de outros" />
+  <img src="./docs/lancamento.png" width="300" alt="Comprovante do dia: R$ 115,00 líquidos, bruto R$ 150,00, custos R$ 35,00, R$ 1,44/km, R$ 19,17/h, 80,0 km, o lançamento e o gráfico da semana" />
 </p>
+
+## Identidade
+
+A Caderneta não usa o design system dos toys. O produto é uma conta de trabalho, e a tela inteira
+imita um **comprovante**: papel neutro, tinta verde-garrafa, carimbo âmbar, campos com linha em vez
+de caixa arredondada, botão retangular. O símbolo é um recibo com a borda rasgada e a linha do
+líquido — gerado pelo `sinete icons`/`sinete splash` a partir de `assets/mark.svg`.
 
 ## O que ele resolve
 
@@ -44,7 +50,7 @@ sinete verify .                # identidade (nome, ids, versão, i18n)
 ## Estrutura
 
 - `src/domain/ledger.ts` — a conta (centavos, líquido, por km/hora, dia local, CSV) e seus testes;
-- `src/App.tsx` — a tela única, no design system “Pocket Machines”;
+- `src/App.tsx` — a tela única, na identidade “comprovante” (`src/theme.ts`);
 - `Modules/Storage` — módulo Nitro com leitura/escrita síncrona de um JSON no diretório privado do
   app (Swift e Kotlin), escrita atômica;
 - `sinete-app.toml` — identidade do app, conferida pelo `sinete`.

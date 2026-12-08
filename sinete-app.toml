@@ -15,7 +15,8 @@ namespace = "com.example.caderneta"
 display_name = "Caderneta"
 
 [assets]
-background = "#F7F1E4"
+mark = "assets/mark.png"
+background = "#0B4F3F"
 
 [i18n]
 default = "en"
