@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-  namespace = "com.example.caderneta"
+  namespace = "com.lucaswilliameufrasio.caderneta"
   compileSdk = 36
   ndkVersion = "29.0.14206865"
   defaultConfig {
-    applicationId = "com.example.caderneta"
+    applicationId = "com.lucaswilliameufrasio.caderneta"
     minSdk = 26
     targetSdk = 36
     versionCode = 1

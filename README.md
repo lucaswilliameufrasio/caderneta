@@ -1,38 +1,45 @@
 # Caderneta
 
-**Quanto sobra de verdade** no fim do turno. Um app Android, offline, para entregador e motorista de
-aplicativo lançar o dia e ver o líquido — não o bruto.
+**Quanto sobra de verdade no fim do turno.** Um app Android offline para entregador, mototaxista e
+motorista de aplicativo lançar o dia e ver o líquido — não o bruto.
 
-<p>
-  <img src="./docs/lancamento.png" width="300" alt="Comprovante do dia: R$ 115,00 líquidos, bruto R$ 150,00, custos R$ 35,00, R$ 1,44/km, R$ 19,17/h, 80,0 km, o lançamento e o gráfico da semana" />
+<p align="center">
+  <img src="./docs/android.png" width="290" alt="Android: comprovante do dia com R$ 115,00 líquidos, bruto R$ 150,00, custos R$ 35,00, R$ 1,44/km, R$ 19,17/h, 80,0 km, o lançamento de 00:54 e o gráfico da semana" />
+  &nbsp;&nbsp;
+  <img src="./docs/ios.png" width="290" alt="iOS: a mesma tela no simulador, com o comprovante zerado e o formulário de lançar turno" />
 </p>
 
-## Identidade
+## O nome
 
-A Caderneta não usa o design system dos toys. O produto é uma conta de trabalho, e a tela inteira
-imita um **comprovante**: papel neutro, tinta verde-garrafa, carimbo âmbar, campos com linha em vez
-de caixa arredondada, botão retangular. O símbolo é um recibo com a borda rasgada e a linha do
-líquido — gerado pelo `sinete icons`/`sinete splash` a partir de `assets/mark.svg`.
+**Caderneta** é o caderno de capa dura onde quem trabalha na rua anota o que entrou e o que saiu no
+dia — combustível, almoço, manutenção. O app é essa caderneta com a conta feita: o nome é o objeto,
+não o software. A identidade visual segue a mesma ideia: a tela inteira é um **comprovante**, com
+carimbo, papel e a borda rasgada do recibo no ícone.
 
-## O que ele resolve
+## O que resolve
 
-Quem dirige por aplicativo sabe o bruto; combustível, manutenção e DAS saem do mesmo bolso. A
-Caderneta faz a conta que ninguém faz de cabeça: **bruto − custos**, por km e por hora, no dia e nos
-últimos 7 dias.
+Quem dirige por aplicativo sabe o bruto; combustível, manutenção e o DAS saem do mesmo bolso. A
+caderneta faz a conta que ninguém faz de cabeça:
 
+- **líquido do dia** = bruto − combustível − outros;
+- **por km** e **por hora**, para comparar turnos e recusar corrida que não paga;
+- **últimos lançamentos** do dia, com hora e custo;
+- **semana** em barras, com o total dos últimos 7 dias;
 - sem conta, sem login, sem servidor: os dados ficam no aparelho;
-- dinheiro em centavos, formatação brasileira (`1.234,56`);
-- dia local do aparelho, para o turno da madrugada não cair no dia seguinte.
+- dinheiro em centavos, formatação brasileira (`1.234,56`), dia local do aparelho.
 
 ## Estado
 
-- v1 funcionando no emulador Android (release), com persistência entre aberturas;
-- **11 testes de domínio** (`bun test`) e `typecheck` limpo;
-- `sinete verify`: **11/11** superfícies de identidade concordam;
-- iOS: projeto compila, sem assinatura/conta de desenvolvedor.
+| | |
+|---|---|
+| Android | build release instalado e exercitado no emulador; APK no [release v1.1.0](../../releases) |
+| iOS | compilado e validado no simulador (iPhone 18 Pro Max / iOS 27, Xcode 27) — sem assinatura |
+| Testes | **11 testes de domínio** (`bun test`) e `typecheck` limpo |
+| Identidade | `sinete verify`: **11/11** superfícies (nome, ids, versão, i18n) |
+| Pacote | `com.lucaswilliameufrasio.caderneta` |
 
-O que ainda não existe: exportar CSV pela tela, gráficos, lembrete de DAS, backup e iOS assinado.
-O escopo e os critérios estão em [`docs/spec.md`](./docs/spec.md).
+O APK usa a chave de **debug**: instala por sideload, não serve para a Play. Para loja: keystore de
+release, AAB e o id acima.
 
 ## Rodar
 
@@ -40,20 +47,28 @@ Projeto criado com a CLI oficial (`bunx create-nitro-ui`). Requer Bun, Xcode (iO
 
 ```sh
 bun install
-bun run start                  # dev server
+bun run start                                    # dev server
 bun run nitro-ui android --device <serial> --release
 bun run typecheck
 bun test src/domain
-sinete verify .                # identidade (nome, ids, versão, i18n)
+sinete verify .                                  # identidade
 ```
 
 ## Estrutura
 
-- `src/domain/ledger.ts` — a conta (centavos, líquido, por km/hora, dia local, CSV) e seus testes;
-- `src/App.tsx` — a tela única, na identidade “comprovante” (`src/theme.ts`);
+- `src/domain/ledger.ts` — a conta: centavos, líquido, por km/hora, dia local, CSV, e os testes;
+- `src/App.tsx` — a tela única na identidade “comprovante” (`src/theme.ts`);
 - `Modules/Storage` — módulo Nitro com leitura/escrita síncrona de um JSON no diretório privado do
   app (Swift e Kotlin), escrita atômica;
-- `sinete-app.toml` — identidade do app, conferida pelo `sinete`.
+- `assets/mark.svg` — o recibo; `sinete icons`/`sinete splash` geram ícone, catálogo iOS e tema
+  Android 12;
+- `sinete-app.toml` — identidade do app, conferida pelo `sinete`;
+- `docs/spec.md` — problema, público, regras de negócio e critérios de aceitação.
+
+## O que ainda não existe
+
+Exportar CSV pela tela, lembrete de DAS, backup/restauração, gráfico além de 7 dias e iOS assinado.
+O escopo e os critérios estão em [`docs/spec.md`](./docs/spec.md).
 
 ## Licença
 

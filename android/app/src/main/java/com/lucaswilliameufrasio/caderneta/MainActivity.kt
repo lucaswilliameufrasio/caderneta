@@ -1,4 +1,4 @@
-package com.example.caderneta
+package com.lucaswilliameufrasio.caderneta
 
 import com.margelo.nitroui.runtime.NitroActivity
 

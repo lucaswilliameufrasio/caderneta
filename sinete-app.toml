@@ -6,12 +6,12 @@ version = "1.0.0"
 build = 1
 
 [ios]
-bundle_id = "com.example.caderneta"
+bundle_id = "com.lucaswilliameufrasio.caderneta"
 display_name = "Caderneta"
 
 [android]
-application_id = "com.example.caderneta"
-namespace = "com.example.caderneta"
+application_id = "com.lucaswilliameufrasio.caderneta"
+namespace = "com.lucaswilliameufrasio.caderneta"
 display_name = "Caderneta"
 
 [assets]
