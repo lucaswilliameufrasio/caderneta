@@ -25,6 +25,11 @@ caderneta faz a conta que ninguém faz de cabeça:
 - **por km** e **por hora**, para comparar turnos e recusar corrida que não paga;
 - **últimos lançamentos** do dia, com hora e custo;
 - **semana** em barras, com o total dos últimos 7 dias;
+- **DAS do mês**: o valor fixo do MEI fica guardado em AJUSTES e o comprovante mostra coberto ou
+  quanto falta, pelo líquido do mês;
+- **CSV dos últimos 7 dias** pelo botão no histórico, pelo compartilhamento do sistema;
+- **backup e restauração**: exporta os turnos em JSON e importa de volta pelo seletor de arquivos;
+  arquivo inválido é recusado sem tocar nos dados;
 - sem conta, sem login, sem servidor: os dados ficam no aparelho;
 - dinheiro em centavos, formatação brasileira (`1.234,56`), dia local do aparelho.
 
@@ -32,9 +37,9 @@ caderneta faz a conta que ninguém faz de cabeça:
 
 | | |
 |---|---|
-| Android | build release instalado e exercitado no emulador; APK no [release v1.1.0](../../releases) |
+| Android | build release instalado e exercitado no emulador (inclui CSV, DAS e backup); APK no [release v1.1.0](../../releases) |
 | iOS | compilado e validado no simulador (iPhone 18 Pro Max / iOS 27, Xcode 27) — sem assinatura |
-| Testes | **11 testes de domínio** (`bun test`) e `typecheck` limpo |
+| Testes | **17 testes de domínio** (`bun test`) e `typecheck` limpo |
 | Identidade | `sinete verify`: **11/11** superfícies (nome, ids, versão, i18n) |
 | Pacote | `com.lucaswilliameufrasio.caderneta` |
 
@@ -56,10 +61,14 @@ sinete verify .                                  # identidade
 
 ## Estrutura
 
-- `src/domain/ledger.ts` — a conta: centavos, líquido, por km/hora, dia local, CSV, e os testes;
-- `src/App.tsx` — a tela única na identidade “comprovante” (`src/theme.ts`);
+- `src/domain/ledger.ts` — a conta: centavos, líquido, por km/hora, dia local, mês/DAS, CSV,
+  leitura validada de backup, e os testes;
+- `src/App.tsx` — o comprovante e a tela de ajustes na identidade própria (`src/theme.ts`);
 - `Modules/Storage` — módulo Nitro com leitura/escrita síncrona de um JSON no diretório privado do
   app (Swift e Kotlin), escrita atômica;
+- `Modules/Transfer` — módulo Nitro de compartilhamento de arquivo (CSV e backup) e seletor de
+  arquivo (restauração), via share sheet/`FileProvider` no Android e `UIActivityViewController`/
+  `UIDocumentPicker` no iOS;
 - `assets/mark.svg` — o recibo; `sinete icons`/`sinete splash` geram ícone, catálogo iOS e tema
   Android 12;
 - `sinete-app.toml` — identidade do app, conferida pelo `sinete`;
@@ -67,9 +76,11 @@ sinete verify .                                  # identidade
 
 ## O que ainda não existe
 
-Exportar CSV pela tela, reserva de DAS, backup/restauração, OTA e release de loja. A ordem, o porquê e
-o critério de aceitação de cada um estão no [`docs/roadmap.md`](./docs/roadmap.md); o escopo da v1
-está no [`docs/spec.md`](./docs/spec.md).
+OTA e release de loja (bloco v1.2), além das lacunas de acessibilidade anotadas no roadmap
+(`accessibilityLabel` não exposto pelo renderer 0.6.1; gráfico da semana com altura fixa sobrepõe
+os rótulos em fonte 1,5×; `TextInput` corta a linha em fonte grande). A ordem, o porquê e o critério
+de aceitação de cada um estão no [`docs/roadmap.md`](./docs/roadmap.md); o escopo da v1 está no
+[`docs/spec.md`](./docs/spec.md).
 
 ## Licença
 

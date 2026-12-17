@@ -6,6 +6,7 @@
       "name": "caderneta",
       "dependencies": {
         "app-storage": "workspace:*",
+        "app-transfer": "workspace:*",
         "nitro-ui-cli": "0.6.1",
         "nitro-ui-core": "0.6.1",
         "nitro-ui-glass": "0.6.1",
@@ -20,6 +21,13 @@
     },
     "Modules/Storage": {
       "name": "app-storage",
+      "version": "0.0.0",
+      "dependencies": {
+        "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
+      },
+    },
+    "Modules/Transfer": {
+      "name": "app-transfer",
       "version": "0.0.0",
       "dependencies": {
         "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
@@ -182,6 +190,8 @@
     "ansi-styles": ["ansi-styles@6.2.3", "", {}, "sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3BNXwRIsUVmDGgzawme7zvJHvg=="],
 
     "app-storage": ["app-storage@workspace:Modules/Storage"],
+
+    "app-transfer": ["app-transfer@workspace:Modules/Transfer"],
 
     "balanced-match": ["balanced-match@4.0.4", "", {}, "sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA=="],
 

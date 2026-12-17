@@ -144,3 +144,79 @@ export function toCsv(shifts: Shift[]): string {
 
   return [header, ...rows].join('\n')
 }
+
+/** Shifts whose local calendar month equals `date`'s month. */
+export function inMonth(shifts: Shift[], date: Date): Shift[] {
+  return shifts.filter((shift) => {
+    const at = new Date(shift.at)
+    return at.getFullYear() === date.getFullYear() && at.getMonth() === date.getMonth()
+  })
+}
+
+export type DasStatus = {
+  dasCents: number
+  monthNetCents: number
+  /** Still missing until the month's net covers the DAS; zero once covered. */
+  shortCents: number
+  covered: boolean
+}
+
+/** Whether the month's net already covers the fixed DAS amount. */
+export function dasStatus(dasCents: number, monthNetCents: number): DasStatus {
+  const shortCents = Math.max(0, dasCents - monthNetCents)
+  return { dasCents, monthNetCents, shortCents, covered: dasCents > 0 && shortCents === 0 }
+}
+
+const isCents = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isInteger(value) && value >= 0
+
+const isNonNegative = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isFinite(value) && value >= 0
+
+/**
+ * Validates a backup file (the JSON written by export) and returns its shifts,
+ * or null when the text is not a valid backup. Nothing is inferred: a single
+ * malformed row rejects the whole file so a partial import never replaces good
+ * data.
+ */
+export function parseBackup(raw: string): Shift[] | null {
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(raw)
+  } catch {
+    return null
+  }
+  if (!Array.isArray(parsed)) {
+    return null
+  }
+
+  const shifts: Shift[] = []
+  for (const item of parsed) {
+    if (typeof item !== 'object' || item === null) {
+      return null
+    }
+    const record = item as Record<string, unknown>
+    if (typeof record.id !== 'string' || record.id === '') {
+      return null
+    }
+    if (typeof record.at !== 'string' || Number.isNaN(Date.parse(record.at))) {
+      return null
+    }
+    if (!isCents(record.grossCents) || !isCents(record.fuelCents) || !isCents(record.otherCents)) {
+      return null
+    }
+    if (!isNonNegative(record.km) || !isNonNegative(record.hours)) {
+      return null
+    }
+    shifts.push({
+      id: record.id,
+      at: record.at,
+      grossCents: record.grossCents,
+      km: record.km,
+      hours: record.hours,
+      fuelCents: record.fuelCents,
+      otherCents: record.otherCents,
+    })
+  }
+  return shifts
+}

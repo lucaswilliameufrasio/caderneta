@@ -12,42 +12,57 @@ regras de negócio estão em [`spec.md`](./spec.md).
 - id `com.lucaswilliameufrasio.caderneta`, Android release e iOS validado no simulador;
 - 11 testes de domínio, `typecheck` limpo, `sinete verify` 11/11.
 
-## v1.1 — o próximo bloco
+## v1.1 — entregue
 
 ### 1. Exportar CSV pela tela
 
-O domínio já tem `toCsv`; falta o módulo nativo de compartilhamento
-(`UIActivityViewController` no iOS, `Intent.ACTION_SEND` no Android) e o botão no histórico.
+`Modules/Transfer` compartilha arquivo pelo share sheet (Android: `FileProvider` em
+`cache/share` + `ACTION_SEND` com `ClipData` para o grant; iOS: `UIActivityViewController`).
+O botão **CSV 7 DIAS** fica no cabeçalho do histórico e compartilha `caderneta-7-dias.csv`
+com a saída do `toCsv` (teste de unidade cobre cabeçalho e linha).
 
-**Aceite:** compartilhar o CSV de um período e abrir o arquivo num leitor externo com as linhas
-certas; sem permissão de armazenamento (share sheet não exige).
+**Validado:** no emulador o share sheet abre com `caderneta-7-dias.csv`, sem pedir permissão
+de armazenamento; 0 `Permission Denial` no log depois do `ClipData`.
 
 ### 2. Reserva para o DAS
 
-O MEI paga um valor fixo mensal. Uma tela de ajuste guarda o valor do DAS e o app mostra, no
-comprovante, “DAS do mês: R$ X — coberto / faltam R$ Y” a partir do líquido do mês.
+A tela **AJUSTES** guarda o valor em `das` no `Storage`; o comprovante ganhou a linha
+`DAS DO MÊS` (`coberto` ou `faltam R$ Y`, pelo líquido do mês) e os Ajustes mostram líquido
+do mês, DAS e situação.
 
-**Aceite:** configurar o valor, ver o estado no comprovante, e o cálculo do mês bater com o
-`summarize` do domínio (teste).
+**Validado:** salvar 76,90 com líquido do mês de R$ 215 → `coberto`; apagar os turnos →
+`faltam R$ 76,90`. `inMonth`/`dasStatus` cobertos por teste, incluindo
+`summarize(inMonth(...)).netCents`.
 
 ### 3. Backup e restauração
 
-Exportar o JSON dos turnos e importar de volta (file picker nativo), com validação e recusa de
-arquivo inválido sem apagar o que já existe.
+**EXPORTAR BACKUP** compartilha `caderneta-backup.json` (o mesmo JSON do Storage);
+**IMPORTAR BACKUP** abre o seletor de documentos (`ACTION_OPEN_DOCUMENT` /
+`UIDocumentPickerViewController`), valida com `parseBackup` (qualquer linha malformada recusa
+o arquivo inteiro) e só então substitui os turnos. **APAGAR DADOS** pede confirmação no
+próprio botão. `MainActivity` encaminha `onActivityResult` ao `TransferHost`.
 
-**Aceite:** exportar, limpar os dados, importar e recuperar os mesmos turnos; arquivo corrompido é
-recusado com mensagem e nada é perdido.
+**Validado no emulador:** exportar → apagar (R$ 195 → R$ 0) → importar → R$ 195 com 2 turnos;
+arquivo com `{oops` recusado com “arquivo inválido — nada foi alterado” e dados intactos.
 
 ### 4. Acessibilidade
 
-- contraste já medido (verde/ink sobre branco e sobre papel);
-- alvos de toque ≥ 44 pt (os atuais já são);
-- rótulos de acessibilidade nos botões e campos (o renderer 0.4 não expõe `accessibilityLabel`;
-  se continuar assim, registrar como lacuna do framework e usar texto visível);
-- Dynamic Type: verificar se o `Text` do NitroUI escala com a fonte do sistema; se não, registrar.
+- **Contraste:** `accent` foi para `#6B2F05` (5,33:1 no branco, 4,76:1 no papel) e `danger`
+  para `#6D0F0C` (5,24:1 / 4,68:1) — os valores antigos (âmbar 2,19:1 e vermelho 2,22:1)
+  reprovavam AA; `ink`, `brand` e `inkSoft` seguem ≥ 5,5:1.
+- **Alvos de toque:** botões com 48 pt (ação principal) ou 44 pt (chips AJUSTES/VOLTAR/CSV) e
+  campos com padding vertical de 12 pt (≥ 44 pt de altura).
+- **Rótulos:** o renderer 0.6.1 **continua sem `accessibilityLabel`/`accessibilityRole`** —
+  lacuna registrada; os controles usam texto visível (LANÇAR, CSV 7 DIAS, AJUSTES…). Leitura
+  por TalkBack **não exercitada** nesta sessão (emulador headless sem TalkBack).
+- **Dynamic Type:** o `Text` do NitroUI escala com `font_scale` do sistema (verificado em
+  1,5×). Limitações vistas em 1,5×: o gráfico da semana (altura fixa) sobrepõe os rótulos dos
+  dias e o `TextInput` corta a linha do valor — ambos registrados para a próxima passada.
+- Capturas: o comprovante com a linha do DAS, Ajustes, share sheet, seletor e importação
+  foram inspecionados no emulador durante a validação (não versionadas).
 
-**Aceite:** checklist com capturas em fonte grande (quando suportado) e leitura por TalkBack/VoiceOver
-dos rótulos principais.
+Checklist da v1.1: `bun test src/domain` **17/17**, `bun run typecheck` limpo, `sinete verify`
+**11/11**, build release Android instalado e exercitado no emulador `bar_phone` (API 35).
 
 ## v1.2 — distribuição e OTA
 

@@ -1,0 +1,22 @@
+{
+  "environment": "bare",
+  "cxxNamespace": [
+    "app",
+    "transfer"
+  ],
+  "apple": {
+    "moduleName": "Transfer"
+  },
+  "android": {
+    "namespace": [
+      "app",
+      "transfer"
+    ],
+    "cxxLibName": "Transfer"
+  },
+  "ignorePaths": [
+    "**/node_modules",
+    "**/.build",
+    "**/.swiftpm"
+  ]
+}

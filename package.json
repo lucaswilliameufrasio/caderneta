@@ -6,7 +6,8 @@
     "nitro-ui-glass": "0.6.1",
     "nitro-ui-navigation": "0.6.1",
     "nitro-ui-renderer": "0.6.1",
-    "react": "19.3.0"
+    "react": "19.3.0",
+    "app-transfer": "workspace:*"
   },
   "workspaces": [
     "Modules/*"

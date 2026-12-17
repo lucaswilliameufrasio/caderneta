@@ -14,8 +14,10 @@ export const color = {
   brand: 0x0b4f3fff,
   onBrand: 0xf6f4ecff,
   stamp: 0xe9e4d4ff,
-  accent: 0xb45309ff,
-  danger: 0xb42318ff,
+  // Mais escuro que o âmbar decorativo para passar AA (4,5:1) sobre papel e branco.
+  accent: 0x6b2f05ff,
+  // AA sobre papel e branco; o vermelho claro não chegava a 4,5:1 em texto.
+  danger: 0x6d0f0cff,
 } as const
 
 export const space = {
