@@ -9,12 +9,12 @@ motorista de aplicativo lançar o dia e ver o líquido — não o bruto.
   <img src="./docs/ios.png" width="290" alt="iOS: a mesma tela no simulador, com o comprovante zerado e o formulário de lançar turno" />
 </p>
 
-## O nome
+## Para que serve
 
-**Caderneta** é o caderno de capa dura onde quem trabalha na rua anota o que entrou e o que saiu no
-dia — combustível, almoço, manutenção. O app é essa caderneta com a conta feita: o nome é o objeto,
-não o software. A identidade visual segue a mesma ideia: a tela inteira é um **comprovante**, com
-carimbo, papel e a borda rasgada do recibo no ícone.
+- **Fechar o turno:** lançar quanto entrou, quanto gastou, os quilômetros e as horas, e ver o que sobrou.
+- **Comparar turnos:** saber se o dia pagou bem por quilômetro e por hora.
+- **Acompanhar o DAS:** ver se o líquido do mês já cobre o valor do MEI.
+- **Guardar os dados:** exportar os últimos 7 dias em CSV ou fazer um backup de todos os turnos.
 
 ## O que resolve
 
@@ -32,6 +32,13 @@ caderneta faz a conta que ninguém faz de cabeça:
   arquivo inválido é recusado sem tocar nos dados;
 - sem conta, sem login, sem servidor: os dados ficam no aparelho;
 - dinheiro em centavos, formatação brasileira (`1.234,56`), dia local do aparelho.
+
+## Por que "Caderneta"?
+
+**Caderneta** é o caderno de capa dura onde quem trabalha na rua anota o que entrou e o que saiu no
+dia — combustível, almoço, manutenção. O app é essa caderneta com a conta feita: o nome é o objeto,
+não o software. A identidade visual segue a mesma ideia: a tela inteira é um **comprovante**, com
+carimbo, papel e a borda rasgada do recibo no ícone.
 
 ## Estado
 
