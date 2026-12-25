@@ -1,13 +1,14 @@
 {
   "dependencies": {
     "app-storage": "workspace:*",
-    "nitro-ui-cli": "0.6.1",
-    "nitro-ui-core": "0.6.1",
-    "nitro-ui-glass": "0.6.1",
-    "nitro-ui-navigation": "0.6.1",
-    "nitro-ui-renderer": "0.6.1",
+    "nitro-ui-cli": "0.8.0",
+    "nitro-ui-core": "0.8.0",
+    "nitro-ui-glass": "0.8.0",
+    "nitro-ui-navigation": "0.8.0",
+    "nitro-ui-renderer": "0.8.0",
     "react": "19.3.0",
-    "app-transfer": "workspace:*"
+    "app-transfer": "workspace:*",
+    "app-ota": "workspace:*"
   },
   "workspaces": [
     "Modules/*"
@@ -17,10 +18,10 @@
   "type": "module",
   "scripts": {
     "postinstall": "nitro-ui prepare",
-    "start": "nitro-ui start",
-    "ios": "nitro-ui ios",
-    "android": "nitro-ui android",
-    "typecheck": "tsc --noEmit"
+    "start": "sh scripts/ota-local.sh && nitro-ui start",
+    "ios": "sh scripts/ota-local.sh && nitro-ui ios",
+    "android": "sh scripts/ota-local.sh && nitro-ui android",
+    "typecheck": "sh scripts/ota-local.sh && tsc --noEmit"
   },
   "devDependencies": {
     "@types/react": "19.3.0",

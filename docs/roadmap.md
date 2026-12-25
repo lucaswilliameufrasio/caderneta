@@ -52,7 +52,7 @@ arquivo com `{oops` recusado com “arquivo inválido — nada foi alterado” e
   reprovavam AA; `ink`, `brand` e `inkSoft` seguem ≥ 5,5:1.
 - **Alvos de toque:** botões com 48 pt (ação principal) ou 44 pt (chips AJUSTES/VOLTAR/CSV) e
   campos com padding vertical de 12 pt (≥ 44 pt de altura).
-- **Rótulos:** o renderer 0.6.1 **continua sem `accessibilityLabel`/`accessibilityRole`** —
+- **Rótulos:** o renderer do NitroUI 0.8.0 **continua sem `accessibilityLabel`/`accessibilityRole`** —
   lacuna registrada; os controles usam texto visível (LANÇAR, CSV 7 DIAS, AJUSTES…). Leitura
   por TalkBack **não exercitada** nesta sessão (emulador headless sem TalkBack).
 - **Dynamic Type:** o `Text` do NitroUI escala com `font_scale` do sistema (verificado em
@@ -68,12 +68,20 @@ Checklist da v1.1: `bun test src/domain` **17/17**, `bun run typecheck` limpo, `
 
 ### 5. OTA com `pocket-ota`
 
-O app ainda não tem o módulo `Ota` (o `RoletaDeBar` tem). Portar o módulo e o cliente
-(`Modules/Ota`, `src/ota.ts`), pinar a chave pública fora do git (`src/ota-keys.ts` + exemplo) e
-registrar o app `caderneta` no servidor.
+**Código entregue; falta o servidor publicado.** O módulo é o `Modules/Ota`, sobre o
+`OTABundleProvider` do NitroUI 0.8.0, sem patch no runtime. Servidor e chave ficam em
+`src/ota-local.ts`, fora do git; vazio, o app não faz requisição.
 
-**Aceite:** publicar uma versão que muda um texto, ver a faixa “baixada e verificada”, reabrir e
-rodar o bundle novo; manifesto assinado recusado quando a chave não confere.
+**Validado em 2026-12-24** com um pocket-ota descartável, no simulador iOS 27 e no emulador Android
+(API 35), builds release:
+
+- versão nova baixada, faixa mostrada e bundle novo aberto;
+- bundle que quebra ao abrir: descartado, app volta ao embutido e não baixa a mesma versão de novo;
+- manifesto assinado com outra chave: recusado, app segue na versão que tinha;
+- toque em “Reabrir agora” exercitado só no Android.
+
+**Falta:** pocket-ota acessível pela internet, o app `caderneta` registrado nele e a chave pública no
+build de loja.
 
 ### 6. Release de loja com `mobile-release`
 

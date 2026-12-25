@@ -30,7 +30,8 @@ caderneta faz a conta que ninguém faz de cabeça:
 - **CSV dos últimos 7 dias** pelo botão no histórico, pelo compartilhamento do sistema;
 - **backup e restauração**: exporta os turnos em JSON e importa de volta pelo seletor de arquivos;
   arquivo inválido é recusado sem tocar nos dados;
-- sem conta, sem login, sem servidor: os dados ficam no aparelho;
+- sem conta e sem login: os dados ficam no aparelho e nunca são enviados. A única rede que o app
+  sabe usar é a busca de atualização, desligada enquanto nenhum servidor for configurado;
 - dinheiro em centavos, formatação brasileira (`1.234,56`), dia local do aparelho.
 
 ## Por que "Caderneta"?
@@ -66,6 +67,10 @@ bun test src/domain
 sinete verify .                                  # identidade
 ```
 
+Para ligar a atualização, preencha `src/ota-local.ts` (criado por `scripts/ota-local.sh` e ignorado
+pelo git) com o endereço de um [pocket-ota](https://github.com/lucaswilliameufrasio/pocket-ota) e a
+chave pública dele. Vazio, o app não faz nenhuma requisição.
+
 ## Estrutura
 
 - `src/domain/ledger.ts` — a conta: centavos, líquido, por km/hora, dia local, mês/DAS, CSV,
@@ -76,6 +81,8 @@ sinete verify .                                  # identidade
 - `Modules/Transfer` — módulo Nitro de compartilhamento de arquivo (CSV e backup) e seletor de
   arquivo (restauração), via share sheet/`FileProvider` no Android e `UIActivityViewController`/
   `UIDocumentPicker` no iOS;
+- `Modules/Ota` — baixa, confere assinatura e hash, guarda e abre o bundle novo; volta ao embutido
+  se o novo quebrar;
 - `assets/mark.svg` — o recibo; `sinete icons`/`sinete splash` geram ícone, catálogo iOS e tema
   Android 12;
 - `sinete-app.toml` — identidade do app, conferida pelo `sinete`;
@@ -83,8 +90,8 @@ sinete verify .                                  # identidade
 
 ## O que ainda não existe
 
-OTA e release de loja (bloco v1.2), além das lacunas de acessibilidade anotadas no roadmap
-(`accessibilityLabel` não exposto pelo renderer 0.6.1; gráfico da semana com altura fixa sobrepõe
+Servidor de atualização publicado e release de loja (bloco v1.2), além das lacunas de acessibilidade anotadas no roadmap
+(`accessibilityLabel` não exposto pelo renderer do NitroUI 0.8.0; gráfico da semana com altura fixa sobrepõe
 os rótulos em fonte 1,5×; `TextInput` corta a linha em fonte grande). A ordem, o porquê e o critério
 de aceitação de cada um estão no [`docs/roadmap.md`](./docs/roadmap.md); o escopo da v1 está no
 [`docs/spec.md`](./docs/spec.md).

@@ -11,6 +11,7 @@ import {
   useKeyboardInset,
   useSafeAreaInsets,
 } from 'nitro-ui-renderer'
+import { applyUpdate, confirmLaunch, fetchUpdate } from './ota'
 import { color, radius, space, type } from './theme'
 import {
   costs,
@@ -162,6 +163,7 @@ export function App() {
   const [dasMessage, setDasMessage] = useState<string | null>(null)
   const [dataMessage, setDataMessage] = useState<string | null>(null)
   const [confirmClear, setConfirmClear] = useState(false)
+  const [updateVersion, setUpdateVersion] = useState<string | null>(null)
 
   useEffect(() => {
     const raw = storage.read(STORAGE_KEY)
@@ -182,6 +184,23 @@ export function App() {
       setDasInput(moneyInput(storedDas))
     }
   }, [storage])
+
+  useEffect(() => {
+    let alive = true
+    confirmLaunch()
+    fetchUpdate().then(
+      (version) => {
+        if (alive) {
+          setUpdateVersion(version)
+        }
+      },
+      // The ledger works offline: a failed check is not the user's problem.
+      (error: unknown) => console.log('[ota]', String(error)),
+    )
+    return () => {
+      alive = false
+    }
+  }, [])
 
   function persist(next: Shift[]) {
     setShifts(next)
@@ -334,6 +353,30 @@ export function App() {
             gap: space.m,
           }}
         >
+
+        {updateVersion === null ? null : (
+          <View
+            layout={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: space.m,
+              padding: space.m,
+              borderWidth: 1,
+            }}
+            style={{ background: color.surface, cornerRadius: radius.receipt, borderColor: color.brand }}
+          >
+            <View layout={{ flex: 1 }}>
+              <Text fontSize={type.label} fontWeight="bold" color={color.brand}>
+                {`Versão ${updateVersion} pronta`}
+              </Text>
+              <Text fontSize={type.label} color={color.inkSoft}>
+                Baixada e verificada. Entra ao reabrir.
+              </Text>
+            </View>
+            <Button label="REABRIR AGORA" small onTap={applyUpdate} />
+          </View>
+        )}
 
         {screen === 'home' ? (
           <>

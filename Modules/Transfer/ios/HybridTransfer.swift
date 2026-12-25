@@ -10,7 +10,7 @@ final class HybridTransfer: HybridTransferSpec {
   private var pickerDelegate: DocumentPickerDelegate?
 
   func shareFile(filename: String, content: String, mimeType: String) throws -> Promise<Void> {
-    let promise = Promise<Void>.pending()
+    let promise = Promise_void.pending()
     let safeName = filename.replacingOccurrences(of: "/", with: "_")
     let fileURL = FileManager.default.temporaryDirectory.appendingPathComponent(safeName)
     do {
@@ -38,7 +38,7 @@ final class HybridTransfer: HybridTransferSpec {
   }
 
   func pickTextFile() throws -> Promise<String> {
-    let promise = Promise<String>.pending()
+    let promise = Promise_swift__String.pending()
     DispatchQueue.main.async {
       guard let presenter = Self.topPresenter() else {
         promise.reject(error: NSError(domain: "Transfer", code: 1, userInfo: [NSLocalizedDescriptionKey: "Sem tela para escolher o arquivo"]))

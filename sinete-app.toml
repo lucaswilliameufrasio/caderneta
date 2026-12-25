@@ -2,8 +2,8 @@
 [app]
 name = "Caderneta"
 slug = "caderneta"
-version = "1.0.0"
-build = 1
+version = "1.2.0"
+build = 2
 
 [ios]
 bundle_id = "com.lucaswilliameufrasio.caderneta"

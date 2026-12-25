@@ -1,7 +1,6 @@
 {
   "name": "Caderneta",
   "modules": [
-    "Modules/*",
-    "node_modules/nitro-ui-glass"
+    "Modules/*"
   ]
 }

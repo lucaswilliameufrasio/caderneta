@@ -12,3 +12,6 @@ ios/build/
 ios/DerivedData/
 ios/Pods/
 .idea/
+
+# Update server and trusted key; see src/ota-local.example.ts.
+src/ota-local.ts
